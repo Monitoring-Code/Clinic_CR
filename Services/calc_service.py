@@ -3,13 +3,13 @@ class CalcService:
     def __init__(self):
         pass
     
-    def calcFinalPrice (self, base_price: float, factor: float):
+    def calcTotalPrice (self, base_price: float, factor: float):
         return base_price * factor
     
-    def applyDiscount (self, final_price: float, age: int):
-        discount = final_price * 0.1
+    def applyDiscount (self, total_price: float, age: int):
+        discount = total_price * 0.1
         
         if age > 60:
-            return final_price - discount
+            return total_price - discount
         
-        return final_price
+        return total_price

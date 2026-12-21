@@ -2,13 +2,18 @@ from Model.patient import Patient
 from Model.query_type import QueryType
 from Model.query_type import key_query_type
 from Model.consultation import Consultation
+from Services.calc_service import CalcService
 
 class ConsultationRepository:
     
     def __init__(self):
+        self.calcService = CalcService()
         self.query_list = []
     
-    def addNewQuery (self, query_number: int, patient: Patient, query_type: QueryType, base_price: float, final_price: float) -> None:
+    def addNewQuery (self, query_number: int, patient: Patient, query_type: QueryType, base_price: float) -> None:
+        total_price = self.calcService.calcTotalPrice(base_price, query_type.getFactor())
+        final_price = self.calcService.applyDiscount(total_price, patient.getAge())
+        
         new_query = Consultation(query_number, patient, query_type, base_price, final_price)
         self.query_list.append(new_query)
         return
