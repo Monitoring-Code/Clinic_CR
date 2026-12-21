@@ -1,5 +1,5 @@
-from patient import Patient
-from query_type import QueryType
+from Model.patient import Patient
+from Model.query_type import QueryType
 
 class Consultation:
     
