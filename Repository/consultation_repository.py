@@ -19,7 +19,16 @@ class ConsultationRepository:
         
         return self.query_list.sort()[0]
     
-    def filterByQueryType (self, query_type: key_query_type) -> list:
+    def getTotalRecaudedByQueryType (self, query_type: key_query_type) -> float:
+        filters_query = self.__filterByQueryType(query_type)
+        total_recauded  = 0
+        
+        for query in filters_query:
+            total_recauded += query.getFinalPrice()
+            
+        return total_recauded
+        
+    def __filterByQueryType (self, query_type: key_query_type) -> list:
         filters_query = []
         
         for query in self.query_list:
@@ -36,7 +45,7 @@ class ConsultationRepository:
         
         return query.getFinalPrice()        
     
-    def find (self, query_number: int) -> Consultation|None:
+    def __find (self, query_number: int) -> Consultation|None:
         for query in self.query_list:
             if query == query_number: return query
             
