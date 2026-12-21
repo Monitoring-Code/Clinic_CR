@@ -10,6 +10,9 @@ class ConsultationController:
         self.__consultRepository = ConsultationRepository()
         self.__consultView = ConsultationView()
         
+    def index (self):
+        self.__consultView.menu()
+        
     def store (self, query_number: int, patient_name: str, patient_age: int, query_type: key_query_type, base_price: float):
         patient = Patient(patient_name, patient_age)
         type_of_query = QueryType(query_type)
