@@ -1,6 +1,6 @@
 class Inputs:
     
-    def inputQueryType (self) -> str:
+    def inputQueryType () -> str:
         option = int(input("""
 Qué tipo de consulta es:
 

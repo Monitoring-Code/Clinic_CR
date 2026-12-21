@@ -7,22 +7,28 @@ from Services.calc_service import CalcService
 class ConsultationRepository:
     
     def __init__(self):
-        self.calcService = CalcService()
-        self.query_list = []
+        self.__calcService = CalcService()
+        self.__query_list = []
     
     def addNewQuery (self, query_number: int, patient: Patient, query_type: QueryType, base_price: float) -> None:
-        total_price = self.calcService.calcTotalPrice(base_price, query_type.getFactor())
-        final_price = self.calcService.applyDiscount(total_price, patient.getAge())
+        total_price = self.__calcService.calcTotalPrice(base_price, query_type.getFactor())
+        final_price = self.__calcService.applyDiscount(total_price, patient.getAge())
         
         new_query = Consultation(query_number, patient, query_type, base_price, final_price)
-        self.query_list.append(new_query)
+        self.__query_list.append(new_query)
         return
     
     def getGreatQueryCost (self) -> Consultation|None:
-        if not self.query_list:
+        if not self.__query_list:
             return None
         
-        return self.query_list.sort()[0]
+        great_query = self.__query_list[0]
+        
+        for query in self.__query_list:
+            if great_query.getFinalPrice() < query.getFinalPrice():
+                great_query = query
+        
+        return great_query    
     
     def getTotalRecaudedByQueryType (self, query_type: key_query_type) -> float:
         filters_query = self.__filterByQueryType(query_type)
@@ -36,14 +42,14 @@ class ConsultationRepository:
     def __filterByQueryType (self, query_type: key_query_type) -> list:
         filters_query = []
         
-        for query in self.query_list:
-            if query.getQueryType() == query_type:
+        for query in self.__query_list:
+            if query.getQueryType().getType() == query_type:
                 filters_query.append(query)
         
         return filters_query
     
     def getFinalCost (self, query_number) -> float|None:
-        query = self.find(query_number)
+        query = self.__find(query_number)
         
         if not query:
             return  None
@@ -51,8 +57,8 @@ class ConsultationRepository:
         return query.getFinalPrice()        
     
     def __find (self, query_number: int) -> Consultation|None:
-        for query in self.query_list:
-            if query == query_number: return query
+        for query in self.__query_list:
+            if query.getQueryNumber() == query_number: return query
             
         return None
     
