@@ -1,0 +1,44 @@
+from Model.patient import Patient
+from Model.query_type import QueryType
+from Model.query_type import key_query_type
+from Model.consultation import Consultation
+
+class ConsultationRepository:
+    
+    def __init__(self):
+        self.query_list = []
+    
+    def addNewQuery (self, query_number: int, patient: Patient, query_type: QueryType, base_price: float, final_price: float) -> None:
+        new_query = Consultation(query_number, patient, query_type, base_price, final_price)
+        self.query_list.append(new_query)
+        return
+    
+    def getGreatQueryCost (self) -> Consultation|None:
+        if not self.query_list:
+            return None
+        
+        return self.query_list.sort()[0]
+    
+    def filterByQueryType (self, query_type: key_query_type) -> list:
+        filters_query = []
+        
+        for query in self.query_list:
+            if query.getQueryType() == query_type:
+                filters_query.append(query)
+        
+        return filters_query
+    
+    def getFinalCost (self, query_number) -> float|None:
+        query = self.find(query_number)
+        
+        if not query:
+            return  None
+        
+        return query.getFinalPrice()        
+    
+    def find (self, query_number: int) -> Consultation|None:
+        for query in self.query_list:
+            if query == query_number: return query
+            
+        return None
+    
